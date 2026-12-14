@@ -1,3 +1,5 @@
+import { announce } from './live-region';
+
 export interface ToastOptions {
   message: string;
   /**
@@ -37,6 +39,7 @@ export class Toast {
 
   show(parent: HTMLElement = document.body): this {
     parent.append(this.el);
+    announce(this.options.message);
     return this;
   }
 
