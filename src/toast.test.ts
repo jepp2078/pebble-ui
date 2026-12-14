@@ -40,4 +40,16 @@ describe('Toast', () => {
     expect(toast.el.classList.contains('pebble-toast--leaving')).toBe(true);
     expect(document.querySelector('.pebble-toast')).not.toBeNull();
   });
+
+  it('sets the bar animation length from duration', () => {
+    const toast = new Toast({ message: 'Saved', duration: 2500 }).show();
+    const bar = toast.el.querySelector<HTMLElement>('.pebble-toast__bar')!;
+    expect(bar.style.animationDuration).toBe('2500ms');
+  });
+
+  it('leaves the bar on the CSS default without duration', () => {
+    const toast = new Toast({ message: 'Saved' }).show();
+    const bar = toast.el.querySelector<HTMLElement>('.pebble-toast__bar')!;
+    expect(bar.style.animationDuration).toBe('');
+  });
 });

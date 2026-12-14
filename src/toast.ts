@@ -1,5 +1,7 @@
 export interface ToastOptions {
   message: string;
+  /** How long the toast stays up, in ms. Defaults to the CSS value (4s). */
+  duration?: number;
 }
 
 /**
@@ -21,6 +23,10 @@ export class Toast {
 
     const bar = document.createElement('div');
     bar.className = 'pebble-toast__bar';
+    // Timing stays in CSS: the option only sets the bar's animation length.
+    if (options.duration !== undefined) {
+      bar.style.animationDuration = `${options.duration}ms`;
+    }
     bar.addEventListener('animationend', () => this.close(), { once: true });
 
     this.el.append(text, bar);
