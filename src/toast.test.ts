@@ -34,6 +34,18 @@ describe('Toast', () => {
     expect(document.querySelector('.pebble-toast')).toBeNull();
   });
 
+  it('sets the progress bar duration from the duration option', () => {
+    const toast = new Toast({ message: 'Saved', duration: 2500 }).show();
+    const bar = toast.el.querySelector<HTMLElement>('.pebble-toast__bar')!;
+    expect(bar.style.animationDuration).toBe('2500ms');
+  });
+
+  it('leaves the stylesheet duration alone by default', () => {
+    const toast = new Toast({ message: 'Saved' }).show();
+    const bar = toast.el.querySelector<HTMLElement>('.pebble-toast__bar')!;
+    expect(bar.style.animationDuration).toBe('');
+  });
+
   it('closes itself when the progress bar finishes', () => {
     const toast = new Toast({ message: 'Saved' }).show();
     endAnimation(toast.el.querySelector('.pebble-toast__bar')!);

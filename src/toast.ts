@@ -1,5 +1,11 @@
 export interface ToastOptions {
   message: string;
+  /**
+   * How long the toast stays up, in milliseconds. Sets the progress bar's
+   * animation-duration, so CSS still decides when it closes.
+   * Defaults to the stylesheet's value (4s).
+   */
+  duration?: number;
 }
 
 /**
@@ -21,6 +27,9 @@ export class Toast {
 
     const bar = document.createElement('div');
     bar.className = 'pebble-toast__bar';
+    if (options.duration !== undefined) {
+      bar.style.animationDuration = `${options.duration}ms`;
+    }
     bar.addEventListener('animationend', () => this.close(), { once: true });
 
     this.el.append(text, bar);
