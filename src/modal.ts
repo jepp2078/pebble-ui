@@ -1,6 +1,8 @@
 export interface ModalOptions {
   title: string;
   content: string;
+  /** Close the modal when Escape is pressed. Defaults to true. */
+  closeOnEscape?: boolean;
 }
 
 /** A modal dialog with a CSS enter and exit animation. */
@@ -31,14 +33,22 @@ export class Modal {
     this.el.append(title, body, button);
   }
 
+  private readonly onKeydown = (event: KeyboardEvent): void => {
+    if (event.key === 'Escape') this.close();
+  };
+
   open(parent: HTMLElement = document.body): this {
     parent.append(this.el);
+    if (this.options.closeOnEscape ?? true) {
+      document.addEventListener('keydown', this.onKeydown);
+    }
     return this;
   }
 
   close(): void {
     if (this.closing) return;
     this.closing = true;
+    document.removeEventListener('keydown', this.onKeydown);
     this.el.classList.add('pebble-modal--leaving');
     this.el.addEventListener('animationend', () => this.el.remove(), { once: true });
   }
