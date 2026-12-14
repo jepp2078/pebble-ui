@@ -11,6 +11,14 @@ describe('Toast', () => {
     expect(document.querySelector('.pebble-toast__message')?.textContent).toBe('Saved');
   });
 
+  it('shows toasts inside one polite live region', () => {
+    const a = new Toast({ message: 'One' }).show();
+    const b = new Toast({ message: 'Two' }).show();
+    const regions = document.querySelectorAll('[aria-live="polite"]');
+    expect(regions).toHaveLength(1);
+    expect(regions[0].contains(a.el) && regions[0].contains(b.el)).toBe(true);
+  });
+
   it('uses the CSS duration by default', () => {
     const toast = new Toast({ message: 'Saved' }).show();
     const bar = toast.el.querySelector<HTMLElement>('.pebble-toast__bar');
