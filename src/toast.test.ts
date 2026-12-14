@@ -20,6 +20,7 @@ describe('Toast', () => {
   it('removes the toast after close', () => {
     const toast = new Toast({ message: 'Saved' }).show();
     toast.close();
+    toast.el.dispatchEvent(new Event('animationend'));
     expect(document.querySelector('.pebble-toast')).toBeNull();
   });
 });
