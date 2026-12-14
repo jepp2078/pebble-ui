@@ -1,5 +1,7 @@
 export interface ToastOptions {
   message: string;
+  /** How long the toast stays up, in milliseconds. Defaults to the CSS value (4s). */
+  duration?: number;
 }
 
 /**
@@ -14,6 +16,9 @@ export class Toast {
   constructor(private readonly options: ToastOptions) {
     this.el = document.createElement('div');
     this.el.className = 'pebble-toast';
+    if (options.duration !== undefined) {
+      this.el.style.setProperty('--pebble-toast-duration', `${options.duration}ms`);
+    }
 
     const text = document.createElement('p');
     text.className = 'pebble-toast__message';

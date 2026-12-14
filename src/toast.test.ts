@@ -23,4 +23,14 @@ describe('Toast', () => {
     toast.el.dispatchEvent(new Event('animationend'));
     expect(document.querySelector('.pebble-toast')).toBeNull();
   });
+
+  it('passes duration to CSS', () => {
+    const toast = new Toast({ message: 'Saved', duration: 2500 }).show();
+    expect(toast.el.style.getPropertyValue('--pebble-toast-duration')).toBe('2500ms');
+  });
+
+  it('leaves duration to CSS by default', () => {
+    const toast = new Toast({ message: 'Saved' }).show();
+    expect(toast.el.style.getPropertyValue('--pebble-toast-duration')).toBe('');
+  });
 });
