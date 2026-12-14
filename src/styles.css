@@ -21,7 +21,7 @@
   margin: 0 -1rem;
   background: #4ea1ff;
   transform-origin: left;
-  animation: pebble-shrink 4s linear forwards;
+  animation: pebble-shrink var(--pebble-toast-duration, 4s) linear forwards;
 }
 
 .pebble-toast--leaving,

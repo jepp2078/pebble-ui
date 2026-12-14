@@ -31,6 +31,16 @@ describe('Toast', () => {
     expect(document.querySelector('.pebble-toast')).toBeNull();
   });
 
+  it('sets its lifetime from duration', () => {
+    const toast = new Toast({ message: 'Saved', duration: 2500 }).show();
+    expect(toast.el.style.getPropertyValue('--pebble-toast-duration')).toBe('2500ms');
+  });
+
+  it('leaves the default lifetime to CSS when no duration is given', () => {
+    const toast = new Toast({ message: 'Saved' }).show();
+    expect(toast.el.style.getPropertyValue('--pebble-toast-duration')).toBe('');
+  });
+
   it('closes itself when the progress bar finishes', () => {
     const toast = new Toast({ message: 'Saved' }).show();
     toast.el.querySelector('.pebble-toast__bar')!.dispatchEvent(new Event('animationend', { bubbles: true }));
