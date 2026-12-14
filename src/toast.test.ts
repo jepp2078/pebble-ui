@@ -43,4 +43,18 @@ describe('Toast', () => {
     const bar = toast.el.querySelector<HTMLElement>('.pebble-toast__bar')!;
     expect(bar.style.animationDuration).toBe('');
   });
+
+  it('mounts into a polite live region', () => {
+    const toast = new Toast({ message: 'Saved' }).show();
+    const region = toast.el.parentElement!;
+    expect(region.getAttribute('aria-live')).toBe('polite');
+    expect(region.getAttribute('role')).toBe('status');
+  });
+
+  it('shares one live region between toasts', () => {
+    new Toast({ message: 'One' }).show();
+    new Toast({ message: 'Two' }).show();
+    expect(document.querySelectorAll('[aria-live]')).toHaveLength(1);
+    expect(document.querySelectorAll('[aria-live] .pebble-toast')).toHaveLength(2);
+  });
 });

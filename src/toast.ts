@@ -4,6 +4,24 @@ export interface ToastOptions {
   duration?: number;
 }
 
+const REGION_CLASS = 'pebble-toast-region';
+
+/**
+ * The shared polite live region toasts mount into, so screen readers
+ * announce each message without moving focus. Created on first use.
+ */
+export function getToastRegion(doc: Document = document): HTMLElement {
+  let region = doc.querySelector<HTMLElement>(`.${REGION_CLASS}`);
+  if (!region) {
+    region = doc.createElement('div');
+    region.className = REGION_CLASS;
+    region.setAttribute('role', 'status');
+    region.setAttribute('aria-live', 'polite');
+    doc.body.append(region);
+  }
+  return region;
+}
+
 /**
  * A toast that dismisses itself when its progress bar finishes.
  * All timing lives in CSS: the bar's animation decides when the toast
@@ -31,7 +49,8 @@ export class Toast {
     this.el.append(text, bar);
   }
 
-  show(parent: HTMLElement = document.body): this {
+  /** Mounts the toast; by default into the shared aria-live region. */
+  show(parent: HTMLElement = getToastRegion()): this {
     parent.append(this.el);
     return this;
   }
