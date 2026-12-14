@@ -20,6 +20,8 @@ describe('Toast', () => {
   it('removes the toast after close', () => {
     const toast = new Toast({ message: 'Saved' }).show();
     toast.close();
+    // jsdom runs no CSS animations, so fire the exit animation's end ourselves.
+    toast.el.dispatchEvent(new Event('animationend'));
     expect(document.querySelector('.pebble-toast')).toBeNull();
   });
 });
