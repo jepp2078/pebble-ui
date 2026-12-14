@@ -24,4 +24,23 @@ describe('Modal', () => {
     modal.el.querySelector<HTMLButtonElement>('.pebble-modal__close')?.click();
     expect(modal.el.classList.contains('pebble-modal--leaving')).toBe(true);
   });
+
+  it('closes on Escape by default', () => {
+    const modal = new Modal({ title: 'Hi', content: 'There' }).open();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(modal.el.classList.contains('pebble-modal--leaving')).toBe(true);
+  });
+
+  it('ignores Escape when closeOnEscape is false', () => {
+    const modal = new Modal({ title: 'Hi', content: 'There', closeOnEscape: false }).open();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(modal.el.classList.contains('pebble-modal--leaving')).toBe(false);
+  });
+
+  it('ignores other keys', () => {
+    const modal = new Modal({ title: 'Hi', content: 'There' }).open();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    expect(modal.el.classList.contains('pebble-modal--leaving')).toBe(false);
+    modal.close();
+  });
 });
