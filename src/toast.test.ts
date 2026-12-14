@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { Toast } from './toast';
 
+// jsdom runs no CSS animations, so fire the end event the browser would.
+const finishAnimation = (el: Element) =>
+  el.dispatchEvent(new Event('animationend', { bubbles: true }));
+
 afterEach(() => {
   document.body.innerHTML = '';
 });
@@ -17,9 +21,23 @@ describe('Toast', () => {
     expect(toast.el.classList.contains('pebble-toast--leaving')).toBe(true);
   });
 
-  it('removes the toast after close', () => {
+  it('stays in the DOM until the exit animation ends', () => {
     const toast = new Toast({ message: 'Saved' }).show();
     toast.close();
+    expect(document.querySelector('.pebble-toast')).not.toBeNull();
+  });
+
+  it('removes the toast when the exit animation ends', () => {
+    const toast = new Toast({ message: 'Saved' }).show();
+    toast.close();
+    finishAnimation(toast.el);
     expect(document.querySelector('.pebble-toast')).toBeNull();
+  });
+
+  it('closes when the progress bar finishes', () => {
+    const toast = new Toast({ message: 'Saved' }).show();
+    finishAnimation(toast.el.querySelector('.pebble-toast__bar')!);
+    expect(toast.el.classList.contains('pebble-toast--leaving')).toBe(true);
+    expect(document.querySelector('.pebble-toast')).not.toBeNull();
   });
 });
