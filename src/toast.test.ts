@@ -51,4 +51,25 @@ describe('Toast', () => {
     expect(toast.el.classList.contains('pebble-toast--leaving')).toBe(true);
     expect(document.querySelector('.pebble-toast')).not.toBeNull();
   });
+
+  it('shows in a polite live region', () => {
+    const toast = new Toast({ message: 'Saved' }).show();
+    const region = toast.el.parentElement;
+    expect(region?.getAttribute('aria-live')).toBe('polite');
+    expect(region?.getAttribute('role')).toBe('status');
+  });
+
+  it('shares one live region between toasts', () => {
+    const a = new Toast({ message: 'One' }).show();
+    const b = new Toast({ message: 'Two' }).show();
+    expect(a.el.parentElement).toBe(b.el.parentElement);
+    expect(document.querySelectorAll('.pebble-toast-region')).toHaveLength(1);
+  });
+
+  it('uses a given parent instead of the live region', () => {
+    const parent = document.createElement('section');
+    document.body.append(parent);
+    const toast = new Toast({ message: 'Saved' }).show(parent);
+    expect(toast.el.parentElement).toBe(parent);
+  });
 });
