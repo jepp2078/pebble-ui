@@ -23,6 +23,18 @@ describe('Toast', () => {
     expect(toast.el.classList.contains('pebble-toast--leaving')).toBe(true);
   });
 
+  it('sets the progress bar length from duration', () => {
+    const toast = new Toast({ message: 'Saved', duration: 2500 }).show();
+    const bar = toast.el.querySelector<HTMLElement>('.pebble-toast__bar')!;
+    expect(bar.style.animationDuration).toBe('2500ms');
+  });
+
+  it('leaves the CSS duration alone by default', () => {
+    const toast = new Toast({ message: 'Saved' }).show();
+    const bar = toast.el.querySelector<HTMLElement>('.pebble-toast__bar')!;
+    expect(bar.style.animationDuration).toBe('');
+  });
+
   it('stays in the DOM until the exit animation ends', () => {
     const toast = new Toast({ message: 'Saved' }).show();
     toast.close();
