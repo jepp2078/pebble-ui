@@ -39,6 +39,16 @@
   animation: pebble-fade-in 150ms ease-out;
 }
 
+/* Visually hidden, still read by screen readers. */
+.pebble-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @keyframes pebble-shrink {
   from { transform: scaleX(1); }
   to { transform: scaleX(0); }

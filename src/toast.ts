@@ -1,3 +1,5 @@
+import { announce } from './live-region';
+
 export interface ToastOptions {
   message: string;
   /** How long the toast stays up, in ms. Defaults to the CSS value (4s). */
@@ -33,6 +35,7 @@ export class Toast {
 
   show(parent: HTMLElement = document.body): this {
     parent.append(this.el);
+    announce(this.options.message);
     return this;
   }
 
