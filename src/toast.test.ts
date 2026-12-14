@@ -11,6 +11,18 @@ describe('Toast', () => {
     expect(document.querySelector('.pebble-toast__message')?.textContent).toBe('Saved');
   });
 
+  it('uses the CSS duration by default', () => {
+    const toast = new Toast({ message: 'Saved' }).show();
+    const bar = toast.el.querySelector<HTMLElement>('.pebble-toast__bar');
+    expect(bar?.style.animationDuration).toBe('');
+  });
+
+  it('sets the bar duration from the duration option', () => {
+    const toast = new Toast({ message: 'Saved', duration: 2500 }).show();
+    const bar = toast.el.querySelector<HTMLElement>('.pebble-toast__bar');
+    expect(bar?.style.animationDuration).toBe('2500ms');
+  });
+
   it('starts leaving when closed', () => {
     const toast = new Toast({ message: 'Saved' }).show();
     toast.close();
