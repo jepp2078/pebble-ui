@@ -4,6 +4,22 @@ export interface ToastOptions {
   duration?: number;
 }
 
+let liveRegion: HTMLElement | null = null;
+
+/**
+ * The shared polite live region toasts are shown in. It is created once and
+ * kept in the DOM, so screen readers announce each toast added to it.
+ */
+function getLiveRegion(): HTMLElement {
+  if (liveRegion?.isConnected) return liveRegion;
+  liveRegion = document.createElement('div');
+  liveRegion.className = 'pebble-live-region';
+  liveRegion.setAttribute('role', 'status');
+  liveRegion.setAttribute('aria-live', 'polite');
+  document.body.append(liveRegion);
+  return liveRegion;
+}
+
 /**
  * A toast that dismisses itself when its progress bar finishes.
  * All timing lives in CSS: the bar's animation decides when the toast
@@ -31,7 +47,7 @@ export class Toast {
     this.el.append(text, bar);
   }
 
-  show(parent: HTMLElement = document.body): this {
+  show(parent: HTMLElement = getLiveRegion()): this {
     parent.append(this.el);
     return this;
   }
