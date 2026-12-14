@@ -17,9 +17,24 @@ describe('Toast', () => {
     expect(toast.el.classList.contains('pebble-toast--leaving')).toBe(true);
   });
 
-  it('removes the toast after close', () => {
+  it('stays in the DOM until the exit animation ends', () => {
     const toast = new Toast({ message: 'Saved' }).show();
     toast.close();
+    expect(document.querySelector('.pebble-toast')).not.toBeNull();
+  });
+
+  it('removes the toast when the exit animation ends', () => {
+    const toast = new Toast({ message: 'Saved' }).show();
+    toast.close();
+    // jsdom doesn't run CSS animations, so fire the event the toast waits for.
+    toast.el.dispatchEvent(new Event('animationend'));
     expect(document.querySelector('.pebble-toast')).toBeNull();
+  });
+
+  it('closes itself when the progress bar finishes', () => {
+    const toast = new Toast({ message: 'Saved' }).show();
+    toast.el.querySelector('.pebble-toast__bar')!.dispatchEvent(new Event('animationend', { bubbles: true }));
+    expect(toast.el.classList.contains('pebble-toast--leaving')).toBe(true);
+    expect(document.querySelector('.pebble-toast')).not.toBeNull();
   });
 });
