@@ -17,9 +17,10 @@ describe('Toast', () => {
     expect(toast.el.classList.contains('pebble-toast--leaving')).toBe(true);
   });
 
-  it('removes the toast after close', () => {
+  it('is removed after its exit animation', () => {
     const toast = new Toast({ message: 'Saved' }).show();
     toast.close();
+    toast.el.dispatchEvent(new Event('animationend'));
     expect(document.querySelector('.pebble-toast')).toBeNull();
   });
 });
