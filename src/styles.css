@@ -1,0 +1,55 @@
+.pebble-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  min-width: 16rem;
+  padding: 0.75rem 1rem 0;
+  border-radius: 0.5rem;
+  background: #1f2328;
+  color: #fff;
+  overflow: hidden;
+  animation: pebble-fade-in 150ms ease-out;
+}
+
+.pebble-toast__message {
+  margin: 0 0 0.75rem;
+}
+
+/* The bar's animation is the toast's lifetime. */
+.pebble-toast__bar {
+  height: 3px;
+  margin: 0 -1rem;
+  background: #4ea1ff;
+  transform-origin: left;
+  animation: pebble-shrink 4s linear forwards;
+}
+
+.pebble-toast--leaving,
+.pebble-modal--leaving {
+  animation: pebble-fade-out 150ms ease-in forwards;
+}
+
+.pebble-modal {
+  position: fixed;
+  inset: 20% 25% auto;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 25%);
+  animation: pebble-fade-in 150ms ease-out;
+}
+
+@keyframes pebble-shrink {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@keyframes pebble-fade-in {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pebble-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
