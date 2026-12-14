@@ -1,3 +1,5 @@
+import { getLiveRegion } from './live-region';
+
 export interface ToastOptions {
   message: string;
   /** How long the toast stays up, in milliseconds. Defaults to the CSS value (4s). */
@@ -31,7 +33,7 @@ export class Toast {
     this.el.append(text, bar);
   }
 
-  show(parent: HTMLElement = document.body): this {
+  show(parent: HTMLElement = getLiveRegion()): this {
     parent.append(this.el);
     return this;
   }
