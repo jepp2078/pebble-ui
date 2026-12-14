@@ -17,9 +17,18 @@ describe('Toast', () => {
     expect(toast.el.classList.contains('pebble-toast--leaving')).toBe(true);
   });
 
-  it('removes the toast after close', () => {
+  it('stays in the DOM until the exit animation ends', () => {
     const toast = new Toast({ message: 'Saved' }).show();
     toast.close();
+    expect(document.querySelector('.pebble-toast')).not.toBeNull();
+
+    toast.el.dispatchEvent(new Event('animationend'));
     expect(document.querySelector('.pebble-toast')).toBeNull();
+  });
+
+  it('starts closing when the progress bar finishes', () => {
+    const toast = new Toast({ message: 'Saved' }).show();
+    toast.el.querySelector('.pebble-toast__bar')!.dispatchEvent(new Event('animationend'));
+    expect(toast.el.classList.contains('pebble-toast--leaving')).toBe(true);
   });
 });
