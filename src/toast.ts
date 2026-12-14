@@ -35,6 +35,12 @@ export class Toast {
     if (this.closing) return;
     this.closing = true;
     this.el.classList.add('pebble-toast--leaving');
-    this.el.addEventListener('animationend', () => this.el.remove(), { once: true });
+    // animationend bubbles: ignore the bar's, which is what called close().
+    const onEnd = (e: Event) => {
+      if (e.target !== this.el) return;
+      this.el.removeEventListener('animationend', onEnd);
+      this.el.remove();
+    };
+    this.el.addEventListener('animationend', onEnd);
   }
 }
